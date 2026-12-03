@@ -1,4 +1,4 @@
-library flutter_jalali_date_picker;
+library;
 
 export 'src/material/ptime_picker.dart';
 export 'src/material/pdate_utils.dart';

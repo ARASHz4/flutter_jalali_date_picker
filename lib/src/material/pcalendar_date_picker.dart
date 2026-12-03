@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 import 'package:shamsi_date/shamsi_date.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' as intl;
@@ -139,7 +139,8 @@ class _CalendarDatePickerState extends State<PCalendarDatePicker> {
     _textDirection = Directionality.of(context);
     if (!_announcedInitialDate) {
       _announcedInitialDate = true;
-      SemanticsService.announce(
+      SemanticsService.sendAnnouncement(
+        View.of(context),
         utils.formatFullDate(_selectedDate!),
         _textDirection,
       );
@@ -165,12 +166,14 @@ class _CalendarDatePickerState extends State<PCalendarDatePicker> {
     setState(() {
       _mode = mode;
       if (_mode == PDatePickerMode.day) {
-        SemanticsService.announce(
+        SemanticsService.sendAnnouncement(
+          View.of(context),
           _selectedDate!.formatMonthYear(),
           _textDirection,
         );
       } else {
-        SemanticsService.announce(
+        SemanticsService.sendAnnouncement(
+          View.of(context),
           utils.formatYear(_selectedDate!),
           _textDirection,
         );
@@ -483,7 +486,8 @@ class _MonthPickerState extends State<_MonthPicker> {
 
   void _handleNextMonth() {
     if (!_isDisplayingLastMonth) {
-      SemanticsService.announce(
+      SemanticsService.sendAnnouncement(
+        View.of(context),
         _nextMonthDate.formatMonthYear(),
         _textDirection,
       );
@@ -496,7 +500,8 @@ class _MonthPickerState extends State<_MonthPicker> {
 
   void _handlePreviousMonth() {
     if (!_isDisplayingFirstMonth) {
-      SemanticsService.announce(
+      SemanticsService.sendAnnouncement(
+        View.of(context),
         _previousMonthDate.formatMonthYear(),
         _textDirection,
       );
