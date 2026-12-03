@@ -14,6 +14,8 @@ dependencies:
   flutter_jalali_date_picker:
     path: ../
   shamsi_date: ^1.1.1
+  material_ui: ^1.12.0
+  cupertino_ui: ^1.1.7
 
 dev_dependencies:
   flutter_test:
